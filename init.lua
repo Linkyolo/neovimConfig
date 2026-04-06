@@ -3,27 +3,20 @@
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
 vim.o.termguicolors = true
-
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
-
 -- [[ Setting options ]]
 -- See `:help vim.opt`
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
-
 -- Make line numbers default
 vim.opt.number = true
 vim.opt.relativenumber = true
-
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = "a"
-
 -- Don't show the mode, since it's already in the status line
 vim.opt.showmode = false
-
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  Remove this option if you want your OS clipboard to remain independent.
@@ -31,67 +24,49 @@ vim.opt.showmode = false
 vim.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)
-
 -- Enable break indent
 vim.opt.breakindent = true
-
 -- Save undo history
 vim.opt.undofile = true
-
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-
 -- Keep signcolumn on by default
 vim.opt.signcolumn = "yes"
-
 -- Decrease update time
 vim.opt.updatetime = 250
-
 -- Decrease mapped sequence wait time
 vim.opt.timeoutlen = 300
-
 -- Configure how new splits should be opened
 vim.opt.splitright = true
 vim.opt.splitbelow = true
-
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
 vim.opt.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-
 -- Preview substitutions live, as you type!
 vim.opt.inccommand = "split"
-
 -- Show which line your cursor is on
 vim.opt.cursorline = true
-
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
-
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
-
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
-
 -- center C-D & C-U
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
-
 -- Oil
 vim.keymap.set("n", "-", "<CMD>Oil<CR>")
-
 -- Obsidian
 vim.keymap.set("n", "<leader>on", "<CMD>ObsidianNew<CR>")
 vim.keymap.set("n", "<leader>ot", "<CMD>ObsidianTemplate<CR>")
 vim.keymap.set("n", "<leader>os", "<cmd>ObsidianSearch<CR>", { desc = "Search Obsidian" })
-
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
-
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
 -- is not what someone will guess without a bit more experience.
@@ -99,7 +74,6 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 -- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
 -- or just use <C-\><C-n> to exit terminal mode
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows
 --
@@ -108,7 +82,6 @@ vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left wind
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
-
 -- Snacks picker keymaps (replaces Telescope)
 vim.keymap.set("n", "<leader>sh", function()
 	Snacks.picker.help()
@@ -149,10 +122,8 @@ end, { desc = "[S]earch [/] in Open Files" })
 vim.keymap.set("n", "<leader>sn", function()
 	Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "[S]earch [N]eovim files" })
-
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
-
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
 --  See `:help vim.highlight.on_yank()`
@@ -163,7 +134,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.highlight.on_yank()
 	end,
 })
-
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -175,35 +145,18 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	end
 end ---@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
-
 -- Trying to set up some folding
 vim.opt.foldmethod = "expr"
-
 -- :h vim.treesitter.foldexpr()
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-
 -- ref: https://github.com/neovim/neovim/pull/20750
 vim.opt.foldtext = ""
 vim.opt.fillchars:append("fold: ")
-
--- Open all folds by default, zm is not available
+-- Open all folds by default
 vim.opt.foldlevelstart = 99
-
 -- [[ Configure and install plugins ]]
---
---  To check the current status of your plugins, run
---    :Lazy
---
---  You can press `?` in this menu for help. Use `:q` to close the window
---
---  To update plugins you can run
---    :Lazy update
---
--- NOTE: Here is where you install your plugins.
 require("lazy").setup({
-	-- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
-	"tpope/vim-sleuth", -- Detect tabstop and shiftwidth automatically
-
+	"tpope/vim-sleuth",
 	{ -- Adds git related signs to the gutter, as well as utilities for managing changes
 		"lewis6991/gitsigns.nvim",
 		opts = {
@@ -216,7 +169,6 @@ require("lazy").setup({
 			},
 		},
 	},
-
 	{ -- Useful plugin to show you pending keybinds.
 		"folke/which-key.nvim",
 		event = "VimEnter",
@@ -265,7 +217,6 @@ require("lazy").setup({
 			},
 		},
 	},
-
 	-- LSP Plugins
 	{
 		"folke/lazydev.nvim",
@@ -277,7 +228,6 @@ require("lazy").setup({
 		},
 	},
 	{
-		-- Main LSP Configuration
 		"neovim/nvim-lspconfig",
 		dependencies = {
 			{ "williamboman/mason.nvim", opts = {} },
@@ -294,7 +244,6 @@ require("lazy").setup({
 						mode = mode or "n"
 						vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
 					end
-
 					map("gd", function()
 						Snacks.picker.lsp_definitions()
 					end, "[G]oto [D]efinition")
@@ -313,11 +262,9 @@ require("lazy").setup({
 					map("<leader>ws", function()
 						Snacks.picker.lsp_workspace_symbols()
 					end, "[W]orkspace [S]ymbols")
-
 					map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
 					map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
 					map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
 					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
 						local highlight_augroup =
@@ -327,13 +274,11 @@ require("lazy").setup({
 							group = highlight_augroup,
 							callback = vim.lsp.buf.document_highlight,
 						})
-
 						vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
 							buffer = event.buf,
 							group = highlight_augroup,
 							callback = vim.lsp.buf.clear_references,
 						})
-
 						vim.api.nvim_create_autocmd("LspDetach", {
 							group = vim.api.nvim_create_augroup("kickstart-lsp-detach", { clear = true }),
 							callback = function(event2)
@@ -342,7 +287,6 @@ require("lazy").setup({
 							end,
 						})
 					end
-
 					if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
 						map("<leader>th", function()
 							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
@@ -354,24 +298,39 @@ require("lazy").setup({
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 
+			-- ┌─────────────────────────────────────────────────────────────┐
+			-- │  servers: lspconfig names only.                             │
+			-- │  vim.tbl_keys() di questa tabella va a mason-tool-installer │
+			-- │  che usa nomi Mason — quindi qui NON mettere vue_ls/ts_ls,  │
+			-- │  perché Mason non li conosce con quei nomi.                 │
+			-- └─────────────────────────────────────────────────────────────┘
 			local servers = {
 				lua_ls = {
 					settings = {
-						Lua = {
-							completion = {
-								callSnippet = "Replace",
-							},
-						},
+						Lua = { completion = { callSnippet = "Replace" } },
 					},
 				},
 			}
 
+			-- ┌─────────────────────────────────────────────────────────────┐
+			-- │  ensure_installed: nomi pacchetto Mason.                    │
+			-- │  lua-language-server è l'eccezione: mason-lspconfig         │
+			-- │  traduce automaticamente lua_ls → lua-language-server,      │
+			-- │  ma per vue e ts dobbiamo usare i nomi Mason esplicitamente. │
+			-- └─────────────────────────────────────────────────────────────┘
 			local ensure_installed = vim.tbl_keys(servers or {})
 			vim.list_extend(ensure_installed, {
 				"stylua",
+				"prettier",
+				"eslint",
+				"css-lsp",
+				"vue-language-server", -- nome pacchetto Mason
+				"typescript-language-server", -- nome pacchetto Mason
 			})
+
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+			-- L'handler generico gestisce lua_ls (e qualsiasi altro server in `servers`)
 			require("mason-lspconfig").setup({
 				handlers = {
 					function(server_name)
@@ -381,9 +340,35 @@ require("lazy").setup({
 					end,
 				},
 			})
+
+			-- ┌─────────────────────────────────────────────────────────────┐
+			-- │  ts_ls e vue_ls configurati a mano con nomi lspconfig.      │
+			-- │  ts_ls deve girare anche sui .vue e caricare il plugin Vue.  │
+			-- │  vue_ls (hybrid mode) si occupa solo di template/CSS,       │
+			-- │  delega TypeScript a ts_ls.                                 │
+			-- └─────────────────────────────────────────────────────────────┘
+			local lspconfig = require("lspconfig")
+
+			lspconfig.ts_ls.setup({
+				capabilities = capabilities,
+				filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
+				init_options = {
+					plugins = {
+						{
+							name = "@vue/typescript-plugin",
+							location = vim.fn.stdpath("data")
+								.. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+							languages = { "vue" },
+						},
+					},
+				},
+			})
+
+			lspconfig.vue_ls.setup({
+				capabilities = capabilities,
+			})
 		end,
 	},
-
 	{ -- Autoformat
 		"stevearc/conform.nvim",
 		event = { "BufWritePre" },
@@ -426,7 +411,6 @@ require("lazy").setup({
 			},
 		},
 	},
-
 	{ -- Autocompletion
 		"hrsh7th/nvim-cmp",
 		event = "InsertEnter",
@@ -456,7 +440,6 @@ require("lazy").setup({
 			local cmp = require("cmp")
 			local luasnip = require("luasnip")
 			luasnip.config.setup({})
-
 			cmp.setup({
 				snippet = {
 					expand = function(args)
@@ -483,10 +466,7 @@ require("lazy").setup({
 					end, { "i", "s" }),
 				}),
 				sources = {
-					{
-						name = "lazydev",
-						group_index = 0,
-					},
+					{ name = "lazydev", group_index = 0 },
 					{ name = "nvim_lsp" },
 					{ name = "luasnip" },
 					{ name = "path" },
@@ -494,30 +474,25 @@ require("lazy").setup({
 			})
 		end,
 	},
-
 	{
 		"folke/todo-comments.nvim",
 		event = "VimEnter",
 		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = { signs = false },
 	},
-
 	{ -- Collection of various small independent plugins/modules
 		"echasnovski/mini.nvim",
 		config = function()
 			require("mini.ai").setup({ n_lines = 500 })
 			require("mini.surround").setup()
-
 			local statusline = require("mini.statusline")
 			statusline.setup({ use_icons = vim.g.have_nerd_font })
-
 			---@diagnostic disable-next-line: duplicate-set-field
 			statusline.section_location = function()
 				return "%2l:%-2v"
 			end
 		end,
 	},
-
 	{ -- Highlight, edit, and navigate code
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
@@ -533,10 +508,11 @@ require("lazy").setup({
 				"markdown",
 				"markdown_inline",
 				"query",
-				"lua",
-				"vue",
 				"vim",
 				"vimdoc",
+				"vue",
+				"typescript",
+				"javascript",
 			},
 			auto_install = true,
 			highlight = {
@@ -546,12 +522,10 @@ require("lazy").setup({
 			indent = { enable = true, disable = { "ruby" } },
 		},
 	},
-
 	require("kickstart.plugins.indent_line"),
 	require("kickstart.plugins.lint"),
 	require("kickstart.plugins.autopairs"),
 	require("kickstart.plugins.neo-tree"),
-
 	{ import = "custom.plugins" },
 }, {
 	ui = {
@@ -572,5 +546,4 @@ require("lazy").setup({
 		},
 	},
 })
-
 -- vim: ts=2 sts=2 sw=2 et
