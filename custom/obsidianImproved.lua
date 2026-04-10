@@ -1,4 +1,4 @@
--- WORKFLOW OVERVIEW:
+-- WORKFLOW OVERVIEW
 --
 --  CAPTURE  →  INBOX  →  PROCESS  →  PROJECTS / AREAS / ARCHIVE
 --
@@ -91,7 +91,7 @@ return {
 
     -- Use vim ui.select (Snacks takes this over automatically)
     picker = {
-      name = 'snacks',
+      name = 'fzf-lua',
     },
 
     -- Attachments (images, PDFs) go to an assets folder

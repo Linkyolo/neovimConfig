@@ -51,6 +51,9 @@ vim.opt.inccommand = "split"
 vim.opt.cursorline = true
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
+
+vim.opt.smoothscroll = true
+vim.opt.lazyredraw = true
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 -- Clear highlights on search when pressing <Esc> in normal mode
@@ -59,12 +62,16 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 -- center C-D & C-U
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
+--
+vim.keymap.set("n", "<leader>gg", function()
+	Snacks.lazygit()
+end, { desc = "Open Lazygit" })
 -- Oil
 vim.keymap.set("n", "-", "<CMD>Oil<CR>")
--- Obsidian
-vim.keymap.set("n", "<leader>on", "<CMD>ObsidianNew<CR>")
-vim.keymap.set("n", "<leader>ot", "<CMD>ObsidianTemplate<CR>")
-vim.keymap.set("n", "<leader>os", "<cmd>ObsidianSearch<CR>", { desc = "Search Obsidian" })
+
+vim.keymap.set("n", "<leader>.", function()
+	require("oil").toggle_hidden()
+end, { desc = "Toggle hidden files in Oil" })
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
@@ -131,7 +138,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
 -- [[ Install `lazy.nvim` plugin manager ]]
@@ -468,6 +475,7 @@ require("lazy").setup({
 				sources = {
 					{ name = "lazydev", group_index = 0 },
 					{ name = "nvim_lsp" },
+					{ name = "buffer" },
 					{ name = "luasnip" },
 					{ name = "path" },
 				},
@@ -495,6 +503,7 @@ require("lazy").setup({
 	},
 	{ -- Highlight, edit, and navigate code
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main", -- 🔥 QUESTO È IL FIX PRINCIPALE
 		build = ":TSUpdate",
 		main = "nvim-treesitter.configs",
 		opts = {
@@ -507,6 +516,7 @@ require("lazy").setup({
 				"luadoc",
 				"markdown",
 				"markdown_inline",
+				"python",
 				"query",
 				"vim",
 				"vimdoc",
@@ -517,7 +527,8 @@ require("lazy").setup({
 			auto_install = true,
 			highlight = {
 				enable = true,
-				additional_vim_regex_highlighting = { "ruby" },
+				-- additional_vim_regex_highlighting = { 'ruby' },
+				additional_vim_regex_highlighting = false,
 			},
 			indent = { enable = true, disable = { "ruby" } },
 		},
@@ -525,7 +536,7 @@ require("lazy").setup({
 	require("kickstart.plugins.indent_line"),
 	require("kickstart.plugins.lint"),
 	require("kickstart.plugins.autopairs"),
-	require("kickstart.plugins.neo-tree"),
+	--require 'kickstart.plugins.neo-tree',
 	{ import = "custom.plugins" },
 }, {
 	ui = {
